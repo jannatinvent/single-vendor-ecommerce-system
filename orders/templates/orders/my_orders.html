@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders</title>
+</head>
+<body>
+<h1>My Orders</h1>
+
+{% if orders %}
+<table border="1" cellspacing="0" cellpadding="5">
+  <tr>
+    <th>#</th>
+    <th>Order ID</th>
+    <th>Date</th>
+    <th>Total Items</th>
+    <th>Total Amount</th>
+    <th>Products</th>
+  </tr>
+  {% for order in orders %}
+  <tr>
+    <td>{{ forloop.counter }}</td>
+    <td>{{ order.id }}</td>
+    <td>{{ order.created_at|date:"d M Y H:i" }}</td>
+    <td>{{ order.total_items }}</td>
+    <td>৳{{ order.total_amount|floatformat:2 }}</td>
+    <td>
+      <ul>
+        {% for item in order.items.all %}
+          <li>{{ item.product.name }} ({{ item.quantity }})</li>
+        {% endfor %}
+      </ul>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>You have no orders yet.</p>
+{% endif %}
+
+
+<p><a href="{% url 'products:list' %}">Continue Shopping</a></p>
+</body>
+</html>

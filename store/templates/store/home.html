@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Single Vendor Ecommerce</title>
+</head>
+<body>
+  {% if user.is_authenticated %}
+  <p>
+    Welcome, {{ user.username }} |
+    <a href="{% url 'orders:my_orders' %}">My Orders</a> |
+    <form method="post" action="{% url 'logout' %}" style="display:inline;">
+      {% csrf_token %}
+      <button type="submit">Logout</button>
+    </form>
+  </p>
+{% else %}
+  <p>
+    <a href="{% url 'login' %}">Login</a>
+  </p>
+{% endif %}
+
+<hr>
+<h1>Products</h1>
+
+{% if products %}
+  {% for product in products %}
+    <h3>
+      <a href="{% url 'products:product_detail' product.id %}">
+        {{ product.name }}
+      </a>
+    </h3>
+    <p>Price: ৳{{ product.price }}</p>
+    <p>Stock: {{ product.stock }}</p>
+  {% endfor %}
+{% else %}
+  <p>No products available.</p>
+{% endif %}
+</body>
+</html>
